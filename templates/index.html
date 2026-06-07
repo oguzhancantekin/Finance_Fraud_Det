@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection System</title>
+    <meta name="description" content="AI/ML tabanli kredi karti dolandiricilik tespit sistemi">
+    <!-- Google Fonts: Inter - modern ve temiz bir font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- ÜST BAŞLIK ALANI                           -->
+    <!-- ═══════════════════════════════════════════ -->
+    <header class="header">
+        <h1>Fraud Detection System</h1>
+        <p>XGBoost ML Modeli ile Kredi Karti Dolandiricilik Tespiti</p>
+    </header>
+
+    <main class="container">
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- İŞLEM ANALİZ KARTI                     -->
+        <!-- Kullanıcı buradan örnek işlem yükler    -->
+        <!-- ve analiz butonuna basar                -->
+        <!-- ═══════════════════════════════════════ -->
+        <section class="card" id="analysis-card">
+            <h2>Islem Analizi</h2>
+
+            <!-- Örnek İşlem Yükleme Butonları -->
+            <p class="section-label">Test etmek icin bir ornek islem yukleyin:</p>
+            <div class="sample-buttons">
+                <button class="sample-btn" id="btn-normal" onclick="loadSample('normal')">Normal Islem</button>
+                <button class="sample-btn" id="btn-fraud" onclick="loadSample('fraud')">Fraud Islem</button>
+                <button class="sample-btn" id="btn-random" onclick="loadSample('random')">Rastgele</button>
+            </div>
+
+            <!-- Yükleme Durumu Mesajı -->
+            <p id="loaded-type" class="loaded-type hidden"></p>
+
+            <!-- İşlem Tutarı Gösterimi -->
+            <div class="amount-display">
+                <label>Islem Tutari</label>
+                <span id="amount-value" class="amount-value">-</span>
+            </div>
+
+            <!-- Teknik Özellikler (Açılır/Kapanır Bölüm) -->
+            <!-- V1-V28 PCA ile dönüştürülmüş özellikler, kullanıcıya anlamsız -->
+            <!-- ama teknik olarak görmek isteyenler için açılabilir -->
+            <details>
+                <summary>Teknik Ozellikler (V1-V28)</summary>
+                <div id="features-grid" class="features-grid">
+                    <span class="feature-placeholder">Henuz islem yuklenmedi</span>
+                </div>
+            </details>
+
+            <!-- Ana Analiz Butonu -->
+            <button id="predict-btn" class="predict-btn" onclick="predict()" disabled>
+                Islemi Analiz Et
+            </button>
+        </section>
+
+        <!-- ═══════════════════════════════════════ -->
+        <!-- SONUÇ KARTI                            -->
+        <!-- JavaScript tarafından doldurulur        -->
+        <!-- Başlangıçta gizli (hidden class)       -->
+        <!-- ═══════════════════════════════════════ -->
+        <section id="result" class="result-card hidden"></section>
+
+    </main>
+
+    <!-- JavaScript dosyası: API iletişimi ve UI güncellemeleri -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

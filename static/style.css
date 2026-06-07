@@ -1,0 +1,319 @@
+/* ═══════════════════════════════════════════════
+   style.css - Fraud Detection System Tasarımı
+   ═══════════════════════════════════════════════
+   Basit, temiz ve profesyonel bir tasarım.
+   Koyu başlık, beyaz kartlar, yeşil/kırmızı sonuçlar.
+*/
+
+/* --- GENEL SIFIRLAMA --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    color: #1a1a2e;
+}
+
+/* --- ÜST BAŞLIK --- */
+/* Koyu gradient arka plan ile profesyonel görünüm */
+.header {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    padding: 2.5rem 1rem;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    opacity: 0.75;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+/* --- ANA KONTEYNER --- */
+.container {
+    max-width: 680px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* --- KART BİLEŞENİ --- */
+/* Beyaz arka plan, yuvarlatılmış köşeler, hafif gölge */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 1.5rem;
+}
+
+.card h2 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    color: #302b63;
+    font-weight: 600;
+}
+
+/* --- BÖLÜM ETİKETİ --- */
+.section-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.75rem;
+}
+
+/* --- ÖRNEK İŞLEM BUTONLARI --- */
+/* Flexbox ile yan yana, eşit genişlikte */
+.sample-buttons {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.sample-btn {
+    flex: 1;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    min-width: 120px;
+}
+
+/* Hover efekti: kenarlık rengi değişir */
+.sample-btn:hover {
+    border-color: #302b63;
+    background: #f8f7ff;
+}
+
+/* Aktif buton stili */
+.sample-btn.active {
+    border-color: #302b63;
+    background: #302b63;
+    color: white;
+}
+
+/* --- YÜKLEME DURUMU --- */
+.loaded-type {
+    font-size: 0.85rem;
+    color: #27ae60;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+/* --- İŞLEM TUTARI GÖSTERİMİ --- */
+.amount-display {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.amount-display label {
+    font-weight: 500;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.amount-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+/* --- TEKNİK ÖZELLİKLER (AÇILIR/KAPANIR) --- */
+details {
+    margin-bottom: 1.5rem;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: #888;
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    user-select: none;
+}
+
+summary:hover {
+    color: #302b63;
+}
+
+/* Özellikler grid'i: 4 sütunlu tablo görünümü */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.3rem;
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    color: #888;
+}
+
+.feature-item {
+    background: #f8f9fa;
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.feature-placeholder {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 1rem;
+    color: #bbb;
+    font-size: 0.85rem;
+}
+
+/* --- ANA ANALİZ BUTONU --- */
+.predict-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #302b63, #24243e);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+/* Hover: hafif yukarı kayma + gölge efekti */
+.predict-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(48, 43, 99, 0.4);
+}
+
+/* Devre dışı buton (henüz işlem yüklenmemişse) */
+.predict-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* --- SONUÇ KARTI --- */
+.result-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    animation: slideUp 0.4s ease;
+}
+
+/* Sol kenarlık: Fraud=kırmızı, Normal=yeşil */
+.result-card.fraud {
+    border-left: 4px solid #e74c3c;
+}
+
+.result-card.normal {
+    border-left: 4px solid #27ae60;
+}
+
+/* Sonuç ikonu (emoji) */
+.result-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Sonuç etiketi */
+.result-label {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.result-card.fraud .result-label {
+    color: #e74c3c;
+}
+
+.result-card.normal .result-label {
+    color: #27ae60;
+}
+
+/* Sonuç detayları: 2 sütunlu grid */
+.result-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.result-detail {
+    background: #f8f9fa;
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.result-detail label {
+    font-size: 0.8rem;
+    color: #888;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.result-detail span {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* --- İLERLEME ÇUBUĞU (PROBABILITY BAR) --- */
+.progress-bar {
+    background: #e0e0e0;
+    border-radius: 10px;
+    height: 8px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+/* --- GERÇEK SINIF ETİKETİ (DOĞRULAMA İÇİN) --- */
+.actual-label {
+    margin-top: 1rem;
+    padding: 0.6rem 1rem;
+    background: #f0f0f0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* --- YARDIMCI SINIIFLAR --- */
+.hidden {
+    display: none;
+}
+
+/* Kayma animasyonu: sonuç kartı açılırken */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
