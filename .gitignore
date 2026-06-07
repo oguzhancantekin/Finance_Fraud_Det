@@ -1,0 +1,23 @@
+# Python otomatik üretilen dosyalar
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Büyük Veri Setleri (Data)
+data/
+*.csv
+*.xlsx
+
+# Eğitilmiş Modeller (Machine Learning Models)
+models/*.pkl
+models/*.h5
+models/*.json
+*.pkl
+
+# VS Code Ayarları
+.vscode/
