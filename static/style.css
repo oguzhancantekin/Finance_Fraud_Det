@@ -317,3 +317,91 @@ summary:hover {
         transform: translateY(0);
     }
 }
+
+/* --- İNTERAKTİF GİRİŞ STİLLERİ (MANUEL TEST) --- */
+.amount-input {
+    font-family: inherit;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    border: 2px solid transparent;
+    background: transparent;
+    text-align: right;
+    width: 160px;
+    outline: none;
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.amount-input:hover {
+    border-color: #e0e0e0;
+    background: #ffffff;
+}
+
+.amount-input:focus {
+    border-color: #302b63;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(48, 43, 99, 0.1);
+}
+
+.feature-input-group {
+    background: #f8f9fa;
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    border: 1px solid #e0e0e0;
+    transition: all 0.2s ease;
+}
+
+.feature-input-group:hover {
+    border-color: #b3b3b3;
+    background: #ffffff;
+}
+
+.feature-input-group:focus-within {
+    border-color: #302b63;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(48, 43, 99, 0.1);
+}
+
+.feature-input-group label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #888;
+    user-select: none;
+}
+
+.feature-input {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1a1a2e;
+    outline: none;
+    width: 100%;
+    padding: 0;
+}
+
+/* Chrome, Safari, Edge, Opera: Arrow spinner temizleme */
+.amount-input::-webkit-outer-spin-button,
+.amount-input::-webkit-inner-spin-button,
+.feature-input::-webkit-outer-spin-button,
+.feature-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox: Arrow spinner temizleme */
+.amount-input[type=number],
+.feature-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.loaded-type.edited {
+    color: #d35400 !important; /* Turuncu tonu */
+    font-style: italic;
+}

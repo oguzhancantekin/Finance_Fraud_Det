@@ -68,6 +68,11 @@ def predict():
         data = request.get_json()
         features = data['features']
 
+        # Eğer istemci raw 'amount' gönderdiyse, onu scaled_amount'a dönüştür
+        if 'amount' in features:
+            raw_amount = float(features['amount'])
+            features['scaled_amount'] = float(amount_scaler.transform([[raw_amount]])[0][0])
+
         # Feature'ları modelin beklediği sıraya göre DataFrame'e çevir
         # Sıralama önemli! Model eğitimindeki sıra ile aynı olmalı.
         input_df = pd.DataFrame([features], columns=feature_names)

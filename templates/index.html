@@ -40,10 +40,10 @@
             <!-- Yükleme Durumu Mesajı -->
             <p id="loaded-type" class="loaded-type hidden"></p>
 
-            <!-- İşlem Tutarı Gösterimi -->
+            <!-- İşlem Tutarı Gösterimi (İnteraktif Giriş) -->
             <div class="amount-display">
-                <label>Islem Tutari</label>
-                <span id="amount-value" class="amount-value">-</span>
+                <label for="amount-input">Islem Tutari ($)</label>
+                <input type="number" id="amount-input" class="amount-input" step="0.01" min="0" value="100.00" oninput="onAmountChange()">
             </div>
 
             <!-- Teknik Özellikler (Açılır/Kapanır Bölüm) -->
