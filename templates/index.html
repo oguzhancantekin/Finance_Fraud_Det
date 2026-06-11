@@ -51,6 +51,19 @@
             <!-- ama teknik olarak görmek isteyenler için açılabilir -->
             <details>
                 <summary>Teknik Ozellikler (V1-V28)</summary>
+                
+                <!-- Bilgi ve İpucu Paneli -->
+                <div class="info-box">
+                    <h3>💡 V1-V28 ve Zaman Özellikleri Nedir?</h3>
+                    <p>Bu değişkenler, gerçek işlem verilerinin (konum, kart sahibi, mağaza adı vb.) <strong>PCA (Temel Bileşen Analizi)</strong> yöntemiyle şifrelenmiş halidir. <strong>Zaman (Time)</strong> ise ilk işlemden itibaren geçen saniyedir.</p>
+                    
+                    <h3>🧪 Manuel Test İpuçları (Dolandırıcılığı Tetikleme):</h3>
+                    <ul>
+                        <li><strong>Dolandırıcılık (Fraud) olasılığını artırmak için:</strong> <code>V17</code>, <code>V14</code>, <code>V12</code> veya <code>V10</code> değerlerini negatif sayılara çekin (Örn: <code>-5.0</code> veya <code>-10.0</code>). <code>V4</code> veya <code>V11</code> değerlerini ise büyük pozitif sayılar yapın (Örn: <code>5.0</code>).</li>
+                        <li><strong>Normal işlem olasılığını artırmak için:</strong> Tüm değerleri sıfıra yakın (örn: <code>0.0</code>) yapın.</li>
+                    </ul>
+                </div>
+
                 <div id="features-grid" class="features-grid">
                     <span class="feature-placeholder">Henuz islem yuklenmedi</span>
                 </div>
