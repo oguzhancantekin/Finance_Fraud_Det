@@ -10,14 +10,23 @@ venv/
 
 # Büyük Veri Setleri (Data)
 data/
-*.csv
+creditcard.csv
 *.xlsx
 
 # Eğitilmiş Modeller (Machine Learning Models)
 models/*.pkl
 models/*.h5
-models/*.json
 *.pkl
 
-# VS Code Ayarları
+# Ancak şu kritik şablon ve yapılandırma dosyalarının Git'e gitmesini sağlıyoruz:
+!models/feature_names.json
+!models/sample_transactions.csv
+
+# IDE ve Editör Ayarları
 .vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
