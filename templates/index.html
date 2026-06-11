@@ -59,7 +59,14 @@
                     
                     <h3>🧪 Manuel Test İpuçları (Dolandırıcılığı Tetikleme):</h3>
                     <ul>
-                        <li><strong>Dolandırıcılık (Fraud) olasılığını artırmak için:</strong> <code>V17</code>, <code>V14</code>, <code>V12</code> veya <code>V10</code> değerlerini negatif sayılara çekin (Örn: <code>-5.0</code> veya <code>-10.0</code>). <code>V4</code> veya <code>V11</code> değerlerini ise büyük pozitif sayılar yapın (Örn: <code>5.0</code>).</li>
+                        <li><strong>Dolandırıcılık (Fraud) olasılığını artırmak için:</strong>
+                            <ul>
+                                <li><code>V17</code> ve <code>V14</code> değerlerini negatif yapın (Örn: <code>-5.0</code>). <small>➔ Harcama Alışkanlığı Sapması</small></li>
+                                <li><code>V12</code> değerini negatif yapın (Örn: <code>-5.0</code>). <small>➔ Coğrafi Konum / Seyahat Hızı Tutarsızlığı</small></li>
+                                <li><code>V10</code> değerini negatif yapın (Örn: <code>-5.0</code>). <small>➔ İşlem Sıklığı / Kart Denemesi</small></li>
+                                <li><code>V4</code> ve <code>V11</code> değerlerini pozitif yapın (Örn: <code>5.0</code>). <small>➔ Şüpheli POS / Mağaza Güvenilirliği</small></li>
+                            </ul>
+                        </li>
                         <li><strong>Normal işlem olasılığını artırmak için:</strong> Tüm değerleri sıfıra yakın (örn: <code>0.0</code>) yapın.</li>
                     </ul>
                 </div>
